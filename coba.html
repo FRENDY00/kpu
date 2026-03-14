@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SINAR |Sistem Informasi Penomoran dan Arsip KPU </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="bg-slate-100 min-h-screen font-sans">
+
+   <nav x-data="{ open: false }" class="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-20">
+            
+            <div class="flex items-center">
+                <a href="#" @click="resetApp()" class="flex items-center group transition-all duration-300">
+                    <div class="relative w-12 h-12 bg-gradient-to-br from-red-600 to-red-800 text-white rounded-xl flex items-center justify-center font-black text-xs shadow-lg shadow-red-200 group-hover:scale-105 transition-transform">
+                        KPU
+                        <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-yellow-400 rounded-full border-2 border-white"></div>
+                    </div>
+                    
+                    <div class="ml-4">
+                        <div class="flex items-center">
+                            <h1 class="text-2xl font-black tracking-tight text-slate-800 leading-none">
+                                SINAR<span class="text-red-600">.</span>
+                            </h1>
+                            <span class="ml-2 px-2 py-0.5 bg-slate-100 text-[10px] font-bold text-slate-500 rounded-md border border-slate-200 uppercase tracking-widest">v3.0</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 uppercase tracking-wider font-semibold mt-1.5">
+                            Sistem Informasi Penomoran dan Arsip KPU
+                        </p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="hidden md:flex items-center">
+                <div class="flex items-center gap-4 bg-slate-50 px-5 py-2.5 rounded-2xl border border-slate-100">
+                    <div class="text-right">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase leading-none mb-1">Wilayah Kerja</p>
+                        <p class="text-sm font-extrabold text-slate-700">KABUPATEN BELU</p>
+                    </div>
+                    <div class="h-8 w-[1px] bg-slate-200"></div>
+                    <div class="bg-red-50 px-3 py-1 rounded-lg">
+                        <p class="text-[10px] font-bold text-red-600 uppercase leading-none mb-1">Kode</p>
+                        <p class="text-sm font-black text-red-700 text-center">5304</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center md:hidden">
+                <button @click="open = !open" class="p-2 rounded-xl bg-slate-50 text-slate-600 hover:bg-red-50 hover:text-red-600 transition">
+                    <svg x-show="!open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+                    <svg x-show="open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div x-show="open" x-transition class="md:hidden bg-white border-t border-slate-50 p-4 shadow-inner">
+        <div class="bg-red-50 p-4 rounded-xl">
+            <p class="text-[10px] font-bold text-red-600 uppercase mb-1">Satuan Kerja</p>
+            <p class="text-sm font-black text-slate-800 uppercase">KPU Kabupaten Belu (5304)</p>
+        </div>
+    </div>
+</nav>
+
+    <main class="container mx-auto px-4 pb-20" x-data="kpuApp()">
+        
+        <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            
+            <div class="bg-slate-50 border-b border-slate-100 p-4 flex justify-between">
+                <template x-for="n in 5">
+                    <div class="flex items-center">
+                        <div :class="step >= n ? 'bg-red-600 text-white' : 'bg-slate-200 text-slate-500'" 
+                             class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm" 
+                             x-text="n"></div>
+                        <div x-show="n < 5" class="w-8 h-1 mx-2" :class="step > n ? 'bg-red-600' : 'bg-slate-200'"></div>
+                    </div>
+                </template>
+            </div>
+
+            <div class="p-8">
+                <div x-show="step === 1">
+                    <h2 class="text-xl font-bold mb-6 text-slate-800">1. Pilih Pejabat Penandatangan / Jenis Keluar</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <button @click="setStep1('Surat Keluar Sekretaris')" class="p-4 border-2 border-slate-100 rounded-xl hover:border-red-500 hover:bg-red-50 transition text-left font-medium">Surat Keluar Sekretaris</button>
+                        <button @click="setStep1('Surat Keluar Ketua')" class="p-4 border-2 border-slate-100 rounded-xl hover:border-red-500 hover:bg-red-50 transition text-left font-medium">Surat Keluar Ketua</button>
+                        <button @click="setStep1('Berita Acara')" class="p-4 border-2 border-slate-100 rounded-xl hover:border-red-500 hover:bg-red-50 transition text-left font-medium">Berita Acara</button>
+                        <button @click="setStep1('Nota Dinas')" class="p-4 border-2 border-slate-100 rounded-xl hover:border-red-500 hover:bg-red-50 transition text-left font-medium">Nota Dinas</button>
+                    </div>
+                </div>
+
+                <div x-show="step === 2">
+                    <h2 class="text-xl font-bold mb-2 text-slate-800">2. Masukkan Kode Klasifikasi</h2>
+                    <p class="text-sm text-slate-500 mb-4 text-italic">Ketik kode (Contoh: PW.01.1) untuk melihat penjelasan</p>
+                    <input type="text" x-model="inputKlasifikasi" list="klasifikasiList" placeholder="Cari kode..." class="w-full p-4 border-2 border-slate-200 rounded-xl focus:border-red-500 focus:outline-none uppercase">
+                    
+                    <div class="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-xl min-h-[60px]">
+                        <p class="text-xs text-blue-600 font-bold uppercase mb-1">Penjelasan Kode:</p>
+                        <p class="text-slate-700 font-medium" x-text="getKlasifikasiKet() || 'Silahkan pilih kode yang valid...'"></p>
+                    </div>
+
+                    <div class="mt-8 flex justify-between">
+                        <button @click="step = 1" class="text-slate-500 font-bold">Kembali</button>
+                        <button @click="step = 3" :disabled="!getKlasifikasiKet()" class="bg-red-600 text-white px-8 py-3 rounded-xl font-bold disabled:opacity-30">Lanjut</button>
+                    </div>
+                </div>
+
+                <div x-show="step === 3">
+                    <h2 class="text-xl font-bold mb-6 text-slate-800">3. Pilih Jenis Naskah Dinas</h2>
+                    <select x-model="selectedNaskah" class="w-full p-4 border-2 border-slate-200 rounded-xl focus:border-red-500 outline-none">
+                        <option value="">-- Pilih Jenis Naskah --</option>
+                        <template x-for="(val, key) in dataNaskah">
+                            <option :value="val" x-text="key"></option>
+                        </template>
+                    </select>
+
+                    <div class="mt-8 flex justify-between">
+                        <button @click="step = 2" class="text-slate-500 font-bold">Kembali</button>
+                        <button @click="step = 4" :disabled="!selectedNaskah" class="bg-red-600 text-white px-8 py-3 rounded-xl font-bold disabled:opacity-30">Lanjut</button>
+                    </div>
+                </div>
+
+                <div x-show="step === 4">
+                    <h2 class="text-xl font-bold mb-6 text-slate-800">4. Konfirmasi Wilayah</h2>
+                    <div class="p-6 border-2 border-red-100 bg-red-50 rounded-2xl flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-red-600 font-bold">KABUPATEN</p>
+                            <p class="text-2xl font-black text-red-800">BELU</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs text-red-600 font-bold">KODE</p>
+                            <p class="text-2xl font-black text-red-800">5304</p>
+                        </div>
+                    </div>
+                    <div class="mt-8 flex justify-between">
+                        <button @click="step = 3" class="text-slate-500 font-bold">Kembali</button>
+                        <button @click="step = 5" class="bg-red-600 text-white px-8 py-3 rounded-xl font-bold">Konfirmasi</button>
+                    </div>
+                </div>
+
+                <div x-show="step === 5">
+                    <h2 class="text-xl font-bold mb-6 text-slate-800">5. Detail Satuan Kerja & Konten</h2>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-600 mb-1">Satuan Kerja / Sub Bagian</label>
+                            <select x-model="selectedSatker" class="w-full p-3 border-2 border-slate-200 rounded-lg">
+                                <option value="1">Keuangan Umum dan Logistik</option>
+                                <option value="2">Teknis Penyelenggaran Pemilu, Parmas & Humas</option>
+                                <option value="3">Perencanaan Data dan Informasi</option>
+                                <option value="4">Hukum dan Sumber Daya Manusia</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-600 mb-1">Tanggal Surat</label>
+                            <input type="date" x-model="tanggal" class="w-full p-3 border-2 border-slate-200 rounded-lg">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-600 mb-1">Perihal / Tentang</label>
+                            <textarea x-model="perihal" rows="3" class="w-full p-3 border-2 border-slate-200 rounded-lg" placeholder="Isi perihal surat..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-100 flex justify-between items-center">
+                        <button @click="step = 4" class="text-slate-500 font-bold">Kembali</button>
+                        <button @click="generateNomor()" class="bg-green-600 text-white px-10 py-4 rounded-xl font-black shadow-lg hover:bg-green-700 transition">GENERATE NOMOR</button>
+                    </div>
+                </div>
+
+                <div x-show="step === 6">
+                    <div class="text-center py-6">
+                        <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-black text-slate-800">Nomor Surat Terbentuk!</h2>
+                        <p class="text-slate-500 mb-6">Salin nomor di bawah ini untuk arsip Anda</p>
+                        
+                        <div class="bg-slate-900 text-white p-6 rounded-2xl mb-6 relative group">
+                            <p class="text-xl md:text-2xl font-mono tracking-widest break-all" x-text="hasilFinal"></p>
+                        </div>
+
+                        <div class="text-left bg-slate-50 p-4 rounded-xl mb-6">
+                            <p class="text-xs font-bold text-slate-400 mb-2 uppercase">Ringkasan:</p>
+                            <p class="text-sm"><strong>Tentang:</strong> <span x-text="perihal"></span></p>
+                            <p class="text-sm"><strong>Tanggal:</strong> <span x-text="tanggal"></span></p>
+                        </div>
+
+                        <button @click="resetApp()" class="w-full bg-slate-200 text-slate-700 py-3 rounded-xl font-bold hover:bg-slate-300 transition">Buat Penomoran Baru</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <datalist id="klasifikasiList">
+            <template x-for="(val, key) in dataKlasifikasi">
+                <option :value="key"></option>
+            </template>
+        </datalist>
+
+    </main>
+<script>
+    function kpuApp() {
+        return {
+            step: 1,
+            pejabat: '',
+            inputKlasifikasi: '',
+            selectedNaskah: '',
+            selectedSatker: '1',
+            tanggal: new Date().toISOString().split('T')[0],
+            perihal: '',
+            hasilFinal: '',
+
+            dataNaskah: {
+                "Surat Perintah": "SPt", "Surat Tugas": "ST", "Nota Dinas": "ND", "Lembar Disposisi": "LD",
+                "Memorandum": "MM", "Surat Dinas": "SD", "Surat Undangan": "Und", "Nota Kesepahaman": "NK",
+                "Perjanjian Kerja Sama": "PKS", "Surat Kuasa": "SU", "Berita Acara": "BA", "Surat Keterangan": "Kt",
+                "Surat Pengantar": "SR", "Pengumuman": "Pu", "Surat Panggilan": "Sg", "Rekomendasi": "Rk",
+                "Surat Peringatan": "SP", "Laporan": "LP", "Telaah": "TI", "Notula": "NT"
+            },
+
+            dataKlasifikasi: {
+                "PW.01": "Rencana Pengawasan",
+                "PW.01.1": "Rencana Strategis Pengawasan",
+                "PW.01.2": "Rencana Kerja Tahunan",
+                "PW.01.3": "Rencana Kinerja Tahunan",
+                "PW.01.4": "Penetapan Kinerja Tahunan",
+                "PW.02": "Pelaksanaan Pengawasan",
+                "PW.02.1": "Laporan hasil pemeriksaan non keuangan",
+		"PW.02.2": "Laporan Perkembangan Penanganan Surat Pengaduan Masyarakat tentang Keuangan",
+		"PW.02.3": "Laporan Pemutakhiran Data Tindak Lanjut Temuan yang Bermasalah",
+		"PW.02.4": "Laporan Kegiatan Pendampingan Penyusunan Laporan Keuangan",
+		"PW.02.5": "Good Corporate Governance (Dokumen Pakta Integritas)",
+		"PW.02.6": "Kertas Kerja Audit",
+		"PW.02.7": "Kertas Kerja Evaluasi",
+		"PW.02.8": "Kertas Kerja Verifikasi",
+		"PW.02.9": "Laporan Hasil Evaluasi",
+		"PW.02.10": "Laporan Verfikasi",
+		"PW.02.11": "Laporan Hasil Pemeriksaan atas Laporan Keuangan oleh Badan Pemeriksa Keuangan Republik Indonesia (BPK RI)",
+		"PW.02.12": "Hasil Pengawasan dan Pelaksanaan Internal oleh Inspektorat",
+		"PW.02.13": "Laporan Aparat Pemeriksa Fungsional: 1) Laporan Hasil Pengawasan (LHP) 2) Memorandum Hasil Pengawasan (MHP) 3) Tindak lanjut/Tanggapan LHP",
+		"PW.03": "Evaluasi Laporan Akuntabilitas Kinerja Instansi Pemerintah",
+		"PW.04": "Piagam Internal Audit Charter",
+                "PBJ.01": "Layanan Pengadaan Barang/Jasa",
+		"PBJ.01.1": "Telaah/Kajian Pengadaan Barang dan Jasa",
+		"PBJ.01.2": "Penyusunan Kebijakan/Regulasi/Edaran Pengadaan Barang dan Jasa",
+		"PBJ.01.3": "Rencana Umum Pengadaan",
+		"PBJ.01.4": "Pembuatan Dokumen Surat Tugas Penunjukan Pokja Pemilihan",
+		"PBJ.01.5": "Analisis/Survey Pasar Barang/Jasa Naskah yang berkaitan dengan survey, penyusunan kuisioner, pengumpulan, dan pengolahan data, dan Laporan Survey",
+		"PBJ.01.6": "Penyusunan Dokumen Pengadaan barang dan Jasa Naskah yang berkaitan dengan dokumen persiapan pengadaan barang/jasa antara lain spesifikasi teknis/KAK, Harga Perkiraan Sendiri (HPS), rancangan kontrak, penetapan uang muka dan/atau jaminan, dan dokumen pemilihan penyedia.",
+		"PBJ.01.7": "Dokumen Kontrak Pengadaan Barang dan Jasa",
+		"PBJ.01.8": "Laporan Monitoring dan Evaluasi Pengadaan Barang dan Jasa",
+		"PBJ.02": "Laporan Pengadaan Barang dan Jasa",
+		"PBJ.03": "Bimbingan dan Pendampingan Pengadaan Barang dan Jasa",
+		"PBJ.03.1": "Pendampingan Pengadaan barang dan Jasa",
+		"PBJ.03.2": "Petunjuk Pelaksanaan Bimbingan Pengadaan Barang dan Jasa",
+		"PBJ.03.3": "Pendampingan/Konsultasi Hukum Pengadaan Barang dan Jasa",
+		"PBJ.03.4": "Sosialisasi/Bimbingan Teknis Pengadaan Barang dan Jasa",
+                "LPSE.01": "Pengelolaan Layanan Pengadaan Secara Elektronik",
+		"LPSE.01.1": "Permintaan Update Aplikasi SPSE",
+		"LPSE.01.2": "Pemeliharaan Aplikasi SPSE",
+		"LPSE.02": "Registrasi dan Verifikasi Akun pengguna LPSE dan Sistem Informasi Rencana Umum Pengadaan (SIRUP)",
+		"LPSE.02.1": "Verifikasi Penyedia",
+		"LPSE.02.2": "Permohonan Akun Pengguna LPSE dan SIRUP",
+		"LPSE.03": "Layanan Helpdesk",
+		"LPSE.03.1": "Pelayanan Layanan Pengadaan Secara Elektronik (LPSE)",
+		"LPSE.03.2": "Penyusunan Laporan Sosialisasi Aplikasi dan Pedoman Rencana Umum Pengadaan",
+		"LPSE.03.3": "Penyusunan laporan Monitoring dan Evaluasi Layanan Pengadaan Secara Elektronik",
+		"LPSE.03.4": "Survey Layanan Pengadaan Secara Elektronik",
+		"SDM.01": "Formasi Pegawai meliputi naskah: a) usulan dari unit kerja; b) usulan permintaan formasi kepada Menteri Pendayagunaan Aparatur Negara dan Reformasi Birokrasi dan Kepala Badan Kepegawaian Nasional(BKN); c) persetujuan Menteri Pendayagunaan Aparatur Negara dan Reformasi Birokrasi; d) penetapan formasi Aparatur Sipil Negara (ASN); dane) penetapan formasi khusus.",
+		"SDM.02": "Pengadaan Pegawai",
+		"SDM.02.1": "Proses Penerimaan Pegawai Meliputi naskah: a) pengumuman; b) seleksi administrasi; c) pemanggilan peserta test; d) pelaksanaan ujian tertulis; e) keputusan hasil ujian; dan f) wawancara.",
+		"SDM.02.2": "Penetapan Pengumuman Kelulusan",
+		"SDM.02.3": "Berkas Lamaran yang Tidak Diterima",
+		"SDM.02.4": "Pengadaan Pegawai non PNS /ASN: a) pengumuman; b) seleksi administrasi; c) pemanggilan peserta test; d) pelaksanaan ujian tertulis; e) keputusan hasil ujian; dan f) wawancara.",
+		"SDM.02.5": "Penetapan Pengumuman Kelulusan",
+		"SDM.02.6": "Seleksi Anggota KPU Meliputi naskah: a) panitia seleksi b) hasil seleksi c) penetapan; dan d) Penggantian Antar Waktu (PAW Anggota).",
+		"SDM.02.7": "Seleksi Anggota KPU Provinsi dan KPU Kabupaten/Kota Meliputi naskah: a) panitia seleksi; b) hasil seleksi; dan c) Keputusan Penetapan.",
+		"SDM.02.8": "Pengunduran diri Anggota KPU, KPU Provinsi, dan KPU kabupaten/ Kota dan Tindak Lanjut Putusan Dewan Kehormatan Penyelenggara Pemilu Meliputi naskah: a) berkas permohonan pengunduran diri; b) kategori pengunduran diri; dan c) Keputusan Pengunduran diri.",
+		"SDM.02.9": "Pemberian Sanksi atas Pengawasan Internal",
+		"SDM.03": "Pembinaan Karir Pegawai",
+		"SDM.03.1": "Pendidikan dan Pelatihan/Kursus/Tugas Belajar/Ujian Dinas/Izin Belajar Pegawai Mencakup naskah: a) Surat Perintah/Surat Tugas (ST)/SK/Surat; dan b) Laporan Kegiatan Pengembangan Diri.",
+		"SDM.03.2": "Ujian Kompetensi a) Assesmenttest pegawai; dan b) Pemetaan/talent mapping pegawai.",
+		"SDM.03.3": "Penghargaan dan Tanda Jasa",
+		"SDM.03.4": "Pembinaan Mental Kepegawaian",
+		"SDM.04": "Kode Etik, Disiplin, Pemberhentian, dan Pensiun ASN",
+		"SDM.04.1": "Disiplin Pegawai a) daftar hadir; dan b) rekapitulasi daftar hadir.",
+		"SDM.04.2": "Berkas Hukuman Disiplin a) ringan; b) sedang; dan c) berat.",
+		"SDM.04.3": "Pemberhentian Pegawai Tanpa Hak Pensiun",
+		"SDM.04.4": "Pengaduan/Permasalahan Kepegawaian a) penyelesaian pengelolaan keberatan pegawai; dan b) laporan permasalahan pegawai.",
+		"SDM.04.5": "Perselisihan/Sengketa Kepegawaian",
+		"SDM.04.6": "Usul Pemberhentian dan Penetapan Pensiun Pegawai/Janda/Dudanya dan PNS yang tewas",
+		"SDM.05": "Mutasi Pegawai",
+		"SDM.05.1": "Alih Status, Pindah Instansi, Pindah Wilayah Kerja, Dipekerjakan, dan Mutasi Antar Unit",
+		"SDM.05.2": "Badan Pertimbangan Jabatan dan Kepangkatan (Baperjakat)",
+		"SDM.06": "Administrasi Pegawai",
+		"SDM.06.1": "Surat Perintah Dinas/Surat Tugas",
+		"SDM.06.2": "Cuti Besar",
+		"SDM.06.3": "Cuti Sakit, Cuti Bersalin, dan Cuti Tahunan",
+		"SDM.06.4": "Cuti Alasan Penting",
+		"SDM.06.5": "Cuti Diluar Tanggungan Negara (CLTN)",
+		"SDM.06.6": "Dokumentasi Identitas Pegawai meliputi: a) Usul Penetapan Kartu Pegawai (Karpeg)/Kartu PNS Elektronik (KPE)/Kartu Istri (Karis)/Kartu Suami(Karsu); dan b) Keterangan Penerimaan Pembayaran Penghasilan Pegawai (KP4).",
+		"SDM.06.7": "Kesejahteraan Pegawai a) Layanan Pemeliharaan Kesehatan Pegawai; b) Layanan Asuransi Pegawai; c) Layanan Tabungan Perumahan; d) Layanan Bantuan Sosial; e) Layanan Olahraga dan Rekreasi; f) Layanan Beras/Pakaian Dinas; dan g) Layanan Pengurusan Jenazah.",
+		"SDM.07": "Laporan Harta Kekayaan Aparatur Sipil Negara (LHKASN)",
+		"SDM.08": "Laporan Harta Kekayaan Penyelenggara Negara (LHKPN)(Ketua KPU dan Anggota KPU)",
+		"SDM.09": "Berkas Perseorangan ASN meliputi naskah 1) nota usul dan kelengkapan Penetapan Nomor Induk Pegawai (NIP); 2) nota usul kenaikan pangkat/golongan/jabatan; 3) Sasaran Kinerja Pegawai (SKP); 4) daftar usul Penetapan Angka Kredit (PAK); 5) pakta integritas pegawai; 6) Berita Acara dan Serah Terima Jabatan; 7) Surat Keputusan (SK) Usul Pengangkatan dan Pemberhentian dalam Jabatan Manajerial/Fungsional",
+		"SDM.10": "Berkas Perseorangan Anggota KPU, KPU Provinsi, dan KPU Kabupaten/Kota",
+		"SDM.10.1": "Ketua dan Anggota KPU",
+		"SDM.10.2": "Ketua dan Anggota KPU Provinsi",
+		"SDM.10.3": "Ketua dan Anggota KPU Kabupaten/Kota",
+		"KU.01": "Rencana Anggaran Pendapatan dan Belanja Negara(RAPBN)",
+		"KU.01.1": "Penyusunan Rencana Anggaran Pendapatan dan Belanja Negara Meliputi naskah: a) dokumen Rencana Anggaran Kerja Instansi Pemerintahan (RAKIP) dan Dokumen Rencana Kerja Anggaran (RKA) KPU; dan b) dokumen Rancangan Satuan Kerja Instansi Pemerintah (RASKIP)/ Standar Biaya Khusus (SKB)",
+		"KU.01.2": "Penyampaian Rancangan Anggaran Pendapatan dan Belanja Negara (RAPBN) kepada Dewan Perwakilan Rakyat (DPR) Meliputi naskah: a) Nota keuangan Pemerintahan dan rancangan Undang-undang terkait RAPBN; b) Nota Keuangan Pemerintah; dan c) Materi RAPBN dari Lembaga Negara dan Badan Pemerintah (LNBP)", 
+		"KU.01.3": "Pembahasan RAPBN oleh Komisi DPR",
+		"KU.01.4": "Nota Jawaban Pemerintah atas Pertanyaan DPR",
+		"KU.01.5": "Undang-Undang terkait Anggaran Pendapatan dan Belanja Negara (APBN) dan Rencana Pembangunan Tahunan (RAPETA",
+		"KU.02": "Penyusunan Anggaran Pendapatan dan Belanja Negara (APBN)",
+		"KU.02.1": "Ketetapan Pagu Indikatif/Pagu Sementara",
+		"KU.02.2": "Ketetapan Pagu Definitif",
+		"KU.02.3": "Rencana Kerja Anggaran (RKA) Lembaga Negara dan Badan Pemerintahan (LNBP)",
+		"KU.02.4": "Daftar Isian Pelaksanaan Anggaran (DIPA), Petunjuk Operasional Kegiatan (POK) dan Revisinya",
+		"KU.02.5": "Ketentuan/Peraturan yang menyangkut Pelaksanaan Penata-usahaan dan Pertanggungjawaban Anggaran",
+		"KU.03": "Pelaksanaan Anggaran",
+		"KU.03.1": "Keputusan KPU terkait Penetapan: a) Kuasa Pengguna Anggaran/Barang; b) Keputusan Sekretaris Jenderal terkait Penetapan Pejabat Pembuat Komitmen (PPK), PjSPM, PBJ Pusat; dab c) keputusan Sekretaris Jenderal terkait Penetapan Kuasa Pengguna Anggaran(KPA)/ Barang Sekretariat",
+		"KU.03.2": "Pendapatan Meliputi naskah: a) Surat Setoran Pajak (SSP); b) Surat Setoran Bukan Pajak (SSBP); c) Bukti Penerimaan Negara Bukan Pajak (PNBP)",		
+		"KU.03.3": "Belanja Meliputi naskah: a) Surat Penyedia Dana (SPP-UP, SPPDU/TU, SPP-LS); b) Dokumen Belanja Pegawai (Daftar Gaji, Honor Kehormatan, Tunjangan, Uang Makan, Uang lembur, dan Perjalanan Dinas); c) Dokumen Belanja beserta Data pendukungnya",
+		"KU.03.4": "Reviuv Laporan Keuangan: a) Sistem Akuntansi Instansi (SAI); b) manual implemantasi SAI c) kebijakan akutansi d) arsip data komputer dan berita acara rekonsoliansi; dan e) laporan realisasi semesteran APBN",
+		"KU.03.5": "Dana Hibah Dalam Negeri a) dokumen usulan anggaran; b) naskah perjanjian di bank daerah; c) RKA/RKB; d) pakta integritas; e) SPTJM; f) persetujuan nomor register; g) persetujuan pembukaan rekening; h) persetujuan revisi anggaran; i) pengesahan belanja; (1) SP2HL; (2) SPHL; (3) SP4HL;(4) SP3HL; dan (5) Bukti setoran pengembalian Hibah",
+		"KU.03.6": "Pertanggung jawaban Keuangan Negara Dokumen Penyelesaian kerugian Negara a) Tuntutan Perbendaharaan; dan b) Tuntutan ganti rugi",
+
+            },
+
+            getKlasifikasiKet() {
+                return this.dataKlasifikasi[this.inputKlasifikasi.toUpperCase()] || null;
+            },
+
+            setStep1(pejabat) {
+                this.pejabat = pejabat;
+                this.step = 2;
+            },
+
+            generateNomor() {
+                const tahun = new Date(this.tanggal).getFullYear();
+                const noUrut = Math.floor(100 + Math.random() * 900); 
+                
+                this.hasilFinal = `${noUrut}/${this.inputKlasifikasi.toUpperCase()}-${this.selectedNaskah}/5304/${this.selectedSatker}/${tahun}`;
+                
+                this.simpanKeDatabase();
+                this.step = 6;
+            },
+
+            async simpanKeDatabase() {
+    // Pastikan ini adalah URL dari 'New Deployment' yang aksesnya 'Anyone'
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbwgXT6rSwiML8RBwG0XALjnQQoDczB91WRxzHEPrCc9uBgXTU6HxxxkxPudKv4xf9vg/exec'; 
+    
+    // Gunakan URLSearchParams agar Google Script mudah membacanya
+    const formData = new URLSearchParams();
+    formData.append('nomor', this.hasilFinal);
+    formData.append('pejabat', this.pejabat);
+    formData.append('klasifikasi', this.inputKlasifikasi);
+    formData.append('naskah', this.selectedNaskah);
+    formData.append('satker', this.selectedSatker);
+    formData.append('perihal', this.perihal);
+    formData.append('tanggal', this.tanggal);
+
+    console.log("Sedang mengirim data...");
+
+    try {
+        await fetch(scriptURL, {
+            method: 'POST',
+            mode: 'no-cors', // Tetap gunakan no-cors agar tidak dicekal browser
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: formData.toString()
+        });
+        
+        // Karena no-cors, alert ini akan muncul selama request dikirim
+        alert("Proses pengarsipan selesai! Silakan cek Google Sheets Anda.");
+    } catch (error) {
+        console.error("Gagal!", error);
+        alert("Terjadi kesalahan teknis saat mengirim data.");
+    }
+},
+
+            resetApp() {
+                this.step = 1;
+                this.inputKlasifikasi = '';
+                this.selectedNaskah = '';
+                this.perihal = '';
+                this.pejabat = '';
+                this.hasilFinal = '';
+            }
+        }
+    }
+</script>
